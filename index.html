@@ -1,0 +1,2592 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramanda Online Store - Katalog Resmi</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS Custom Configuration for Poppins -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS for Scrollbars & Premium Animations -->
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .scrollbar-none::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-none {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    
+    @keyframes bounceShort {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-bounce-short {
+      animation: bounceShort 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="transition-colors duration-300">
+
+  <!-- Mounting Point for React App -->
+  <div id="root"></div>
+
+  <!-- React, ReactDOM, and Babel CDNs -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- React Application Logic -->
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    // --- SVG Native Icons Components (No external dependencies) ---
+    const ShoppingBag = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <path d="M16 10a4 4 0 0 1-8 0" />
+      </svg>
+    );
+
+    const SearchIcon = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      </svg>
+    );
+
+    const XIcon = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    );
+
+    const ChevronLeft = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    );
+
+    const ChevronRight = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    );
+
+    const Star = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+      </svg>
+    );
+
+    const Trash2 = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <polyline points="3 6 5 6 21 6" />
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+        <line x1="10" y1="11" x2="10" y2="17" />
+        <line x1="14" y1="11" x2="14" y2="17" />
+      </svg>
+    );
+
+    const Heart = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+      </svg>
+    );
+
+    const CheckCircle = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+        <polyline points="22 4 12 14.01 9 11.01" />
+      </svg>
+    );
+
+    const TrendingUp = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+        <polyline points="17 6 23 6 23 12" />
+      </svg>
+    );
+
+    const ShieldCheck = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <polyline points="9 11 11 13 15 9" />
+      </svg>
+    );
+
+    const Truck = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <rect x="1" y="3" width="15" height="13" rx="2" ry="2" />
+        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+        <circle cx="5.5" cy="18.5" r="2.5" />
+        <circle cx="18.5" cy="18.5" r="2.5" />
+      </svg>
+    );
+
+    const RotateCcw = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <polyline points="1 4 1 10 7 10" />
+        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+      </svg>
+    );
+
+    const Eye = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>
+    );
+
+    const ArrowRight = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <line x1="5" y1="12" x2="19" y2="12" />
+        <polyline points="12 5 19 12 12 19" />
+      </svg>
+    );
+
+    const Sparkles = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+      </svg>
+    );
+
+    const ExternalLink = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+        <polyline points="15 3 21 3 21 9" />
+        <line x1="10" y1="14" x2="21" y2="3" />
+      </svg>
+    );
+
+    const Edit = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+        <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+      </svg>
+    );
+
+    const PlusCircle = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <circle cx="12" cy="12" r="10" />
+        <line x1="12" y1="8" x2="12" y2="16" />
+        <line x1="8" y1="12" x2="16" y2="12" />
+      </svg>
+    );
+
+    const ImageIcon = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+        <circle cx="8.5" cy="8.5" r="1.5" />
+        <polyline points="21 15 16 10 5 21" />
+      </svg>
+    );
+
+    const AlertCircle = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <circle cx="12" cy="12" r="10" />
+        <line x1="12" y1="8" x2="12" y2="12" />
+        <line x1="12" y1="16" x2="12.01" y2="16" />
+      </svg>
+    );
+
+    const Lock = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+      </svg>
+    );
+
+    const Unlock = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+        <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+      </svg>
+    );
+
+    const Sun = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <circle cx="12" cy="12" r="5" />
+        <line x1="12" y1="1" x2="12" y2="3" />
+        <line x1="12" y1="21" x2="12" y2="23" />
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+        <line x1="1" y1="12" x2="3" y2="12" />
+        <line x1="21" y1="12" x2="23" y2="12" />
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+      </svg>
+    );
+
+    const Moon = ({ size = 16, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+      </svg>
+    );
+
+
+    // --- Mock Data Awal Produk ---
+    const INITIAL_PRODUCTS = [
+      {
+        id: 1,
+        name: "Jaket Bomber Premium Ramanda Exclusive",
+        price: 349000,
+        rating: 4.8,
+        reviews: 124,
+        category: "Fashion",
+        images: [
+          "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&auto=format&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=600&auto=format&fit=crop&q=80"
+        ],
+        purchaseUrl: "https://ramandastore.com/checkout/bomber-exclusive",
+        description: "Jaket bomber eksklusif dengan bahan berkualitas tinggi, tahan angin, nyaman dipakai sehari-hari, dan memberikan kesan maskulin serta modern.",
+        sizes: ["M", "L", "XL", "XXL"],
+        colors: ["Hitam", "Navy", "Hijau Army"],
+        isNew: true,
+        badge: "Terlaris"
+      },
+      {
+        id: 2,
+        name: "Smartwatch Sport Active Pro 5",
+        price: 899000,
+        rating: 4.9,
+        reviews: 86,
+        category: "Elektronik",
+        images: [
+          "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=600&auto=format&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1517502884422-41eaaced0168?w=600&auto=format&fit=crop&q=80"
+        ],
+        purchaseUrl: "https://ramandastore.com/checkout/smartwatch-pro5",
+        description: "Pantau kesehatan dan aktivitas olahraga Anda secara real-time. Dilengkapi fitur sensor detak jantung, monitor tidur, dan tahan air.",
+        sizes: ["All Size"],
+        colors: ["Space Black", "Silver Gray"],
+        isNew: true,
+        badge: "Terbaru"
+      },
+      {
+        id: 3,
+        name: "Kacamata Hitam Polarized Retro",
+        price: 185000,
+        rating: 4.7,
+        reviews: 53,
+        category: "Aksesoris",
+        images: [
+          "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&auto=format&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&auto=format&fit=crop&q=80"
+        ],
+        purchaseUrl: "https://ramandastore.com/checkout/polarized-retro",
+        description: "Kacamata retro dengan lensa polarized berkualitas tinggi untuk melindungi mata Anda dari sinar UV matahari sekaligus membuat penampilan Anda semakin modis.",
+        sizes: ["Standar"],
+        colors: ["Hitam", "Coklat Amber"],
+        isNew: false,
+        badge: "Diskon 15%"
+      }
+    ];
+
+    // --- Mock Data Awal Slideshow Banner ---
+    const INITIAL_BANNERS = [
+      {
+        id: 1,
+        title: "Koleksi Fashion Terbaru Ramanda",
+        subtitle: "Tampil Modis & Elegan Setiap Hari",
+        discount: "Diskon Hingga 50%",
+        image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600&auto=format&fit=crop&q=80",
+        btnText: "Belanja Sekarang",
+        tagline: "Tren Desain Terkini"
+      },
+      {
+        id: 2,
+        title: "Teknologi & Gadget Masa Kini",
+        subtitle: "Maksimalkan Produktivitas & Gaya Hidup Anda",
+        discount: "Free Ongkir Seluruh Indonesia",
+        image: "https://images.unsplash.com/photo-1468495244123-6c6c332eeece?w=1600&auto=format&fit=crop&q=80",
+        btnText: "Lihat Koleksi",
+        tagline: "Kualitas & Garansi Resmi"
+      }
+    ];
+
+    function App() {
+      // Theme Mode state
+      const [theme, setTheme] = useState("light");
+
+      // Admin Mode state
+      const [isAdminMode, setIsAdminMode] = useState(false);
+      const [isPasscodeModalOpen, setIsPasscodeModalOpen] = useState(false);
+      const [enteredPasscode, setEnteredPasscode] = useState("");
+      const [passcodeError, setPasscodeError] = useState(false);
+
+      // Store configuration settings
+      const [storeSettings, setStoreSettings] = useState({
+        name: "RAMANDA",
+        tagline: "Online Store",
+        logoType: "text", // "text" | "image"
+        logoText: "R",
+        logoImageUrl: "",
+        logoColor: "bg-slate-900",
+        announcement: "PROMO SPESIAL RAMANDA ONLINE STORE: BELI SEKARANG LEWAT SALURAN RESMI KAMI & DAPATKAN VOUCHER GRATIS!",
+        phone: "+62 812-3456-7890",
+        address: "Duren Sawit, Jakarta Timur, Indonesia",
+        email: "support@ramandastore.com"
+      });
+
+      // Categories and slideshow banners lists
+      const [categories, setCategories] = useState(["Fashion", "Elektronik", "Aksesoris"]);
+      const [newCategoryInput, setNewCategoryInput] = useState("");
+
+      const [banners, setBanners] = useState(INITIAL_BANNERS);
+      const [bannerForm, setBannerForm] = useState({
+        id: null,
+        title: '',
+        subtitle: '',
+        discount: '',
+        image: '',
+        btnText: 'Belanja Sekarang',
+        tagline: 'Koleksi Terbaru'
+      });
+      const [isEditingBanner, setIsEditingBanner] = useState(false);
+
+      // Products lists & navigation states
+      const [products, setProducts] = useState(INITIAL_PRODUCTS);
+      const [favorites, setFavorites] = useState([]);
+      const [activeCategory, setActiveCategory] = useState("Semua");
+      
+      // Separate states for Desktop & Mobile searches
+      const [searchQuery, setSearchQuery] = useState("");
+      const [mobileSearchQuery, setMobileSearchQuery] = useState("");
+      const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
+      
+      const [selectedProduct, setSelectedProduct] = useState(null);
+      const [currentSlide, setCurrentSlide] = useState(0);
+      const [activeImageIndex, setActiveImageIndex] = useState(0);
+
+      // Admin tabs navigation
+      const [adminTab, setAdminTab] = useState("list"); // 'list' | 'form' | 'banners' | 'categories' | 'settings'
+      const [editingProduct, setEditingProduct] = useState(null);
+      
+      // Add/Edit Product form values
+      const [productForm, setProductForm] = useState({
+        name: '',
+        price: '',
+        category: 'Fashion',
+        images: [],
+        purchaseUrl: '',
+        description: '',
+        sizes: ["M", "L", "XL"],
+        colors: ["Hitam", "Putih"],
+        badge: 'Terbaru',
+        isNew: true
+      });
+
+      // Dialog states for dynamic tag creator and image manager
+      const [variationPopup, setVariationPopup] = useState(null); // 'sizes' | 'colors' | null
+      const [newVariationValue, setNewVariationValue] = useState("");
+      const [isImageManagerOpen, setIsImageManagerOpen] = useState(false);
+      const [newImageUrl, setNewImageUrl] = useState("");
+
+      // Modals and toast states
+      const [confirmModal, setConfirmModal] = useState(null); // null | { title, message, onConfirm }
+      const [toast, setToast] = useState(null);
+
+      // Autoplay Slideshow Effect
+      useEffect(() => {
+        if (isAdminMode) return;
+        const timer = setInterval(() => {
+          setBanners((currentBanners) => {
+            if (currentBanners.length > 0) {
+              setCurrentSlide((prevSlide) => (prevSlide + 1) % currentBanners.length);
+            }
+            return currentBanners;
+          });
+        }, 5000); 
+        return () => clearInterval(timer);
+      }, [isAdminMode, banners]);
+
+      // Set class on Body for Dark/Light transitions
+      useEffect(() => {
+        const body = document.body;
+        if (theme === "dark") {
+          body.classList.add("dark", "bg-slate-950", "text-slate-100");
+          body.classList.remove("bg-slate-50", "text-slate-800");
+        } else {
+          body.classList.add("bg-slate-50", "text-slate-800");
+          body.classList.remove("dark", "bg-slate-950", "text-slate-100");
+        }
+      }, [theme]);
+
+      const showToast = (message, type = "success") => {
+        setToast({ message, type });
+        setTimeout(() => {
+          setToast(null);
+        }, 3500);
+      };
+
+      const handleLockClick = () => {
+        if (isAdminMode) {
+          setIsAdminMode(false);
+          showToast("Keluar dari Mode Panel Admin", "info");
+        } else {
+          setIsPasscodeModalOpen(true);
+          setEnteredPasscode("");
+          setPasscodeError(false);
+        }
+      };
+
+      const verifyPasscode = (e) => {
+        e.preventDefault();
+        // Membaca passcode dinamis dari variabel global window.CONFIG_ADMIN_PASSCODE
+        const targetPasscode = window.CONFIG_ADMIN_PASSCODE || "123456";
+        if (enteredPasscode === targetPasscode) {
+          setIsAdminMode(true);
+          setIsPasscodeModalOpen(false);
+          showToast("Akses Diterima! Selamat Datang Admin.", "success");
+        } else {
+          setPasscodeError(true);
+          showToast("Kode PIN Akses Salah!", "error");
+        }
+      };
+
+      const handlePurchaseRedirect = (url, productName) => {
+        if (!url) {
+          showToast("Link pembelian belum diatur untuk produk ini!", "error");
+          return;
+        }
+        showToast(`Mengarahkan Anda ke Link Resmi Pembelian: ${productName}...`, "info");
+        setTimeout(() => {
+          window.open(url, '_blank', 'noopener,noreferrer');
+        }, 800);
+      };
+
+      const toggleFavorite = (productId) => {
+        if (favorites.includes(productId)) {
+          setFavorites(favorites.filter(id => id !== productId));
+          showToast("Dihapus dari daftar keinginan", "info");
+        } else {
+          setFavorites([...favorites, productId]);
+          showToast("Ditambahkan ke daftar keinginan ❤", "success");
+        }
+      };
+
+      const openProductForm = (product = null) => {
+        const defaultCategory = categories.length > 0 ? categories[0] : "Fashion";
+
+        if (product) {
+          setEditingProduct(product);
+          setProductForm({
+            name: product.name,
+            price: product.price,
+            category: product.category,
+            images: product.images || [],
+            purchaseUrl: product.purchaseUrl || '',
+            description: product.description,
+            sizes: product.sizes || [],
+            colors: product.colors || [],
+            badge: product.badge || '',
+            isNew: product.isNew
+          });
+        } else {
+          setEditingProduct(null);
+          setProductForm({
+            name: '',
+            price: '',
+            category: defaultCategory,
+            images: [
+              "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&auto=format&fit=crop&q=80"
+            ],
+            purchaseUrl: '',
+            description: '',
+            sizes: ["M", "L", "XL"],
+            colors: ["Hitam", "Putih"],
+            badge: 'Terbaru',
+            isNew: true
+          });
+        }
+        setAdminTab("form");
+      };
+
+      const handleSaveProduct = (e) => {
+        e.preventDefault();
+
+        if (!productForm.name || !productForm.price || !productForm.purchaseUrl) {
+          showToast("Mohon isi semua bidang penting (Nama, Harga, & Link Pembelian)", "error");
+          return;
+        }
+
+        if (productForm.images.length === 0) {
+          showToast("Masukkan minimal satu foto produk!", "error");
+          return;
+        }
+
+        if (editingProduct) {
+          const updatedProducts = products.map(p => {
+            if (p.id === editingProduct.id) {
+              return {
+                ...p,
+                name: productForm.name,
+                price: Number(productForm.price),
+                category: productForm.category,
+                images: productForm.images,
+                purchaseUrl: productForm.purchaseUrl,
+                description: productForm.description,
+                sizes: productForm.sizes,
+                colors: productForm.colors,
+                badge: productForm.badge,
+                isNew: productForm.isNew
+              };
+            }
+            return p;
+          });
+          setProducts(updatedProducts);
+          showToast("Katalog produk berhasil diperbarui!", "success");
+        } else {
+          const newProduct = {
+            id: Date.now(),
+            name: productForm.name,
+            price: Number(productForm.price),
+            rating: 5.0,
+            reviews: 0,
+            category: productForm.category,
+            images: productForm.images,
+            purchaseUrl: productForm.purchaseUrl,
+            description: productForm.description,
+            sizes: productForm.sizes,
+            colors: productForm.colors,
+            badge: productForm.badge,
+            isNew: productForm.isNew
+          };
+          setProducts([newProduct, ...products]);
+          showToast("Produk baru berhasil ditambahkan!", "success");
+        }
+
+        setAdminTab("list");
+      };
+
+      const handleDeleteProduct = (productId) => {
+        setConfirmModal({
+          title: "Hapus Produk",
+          message: "Apakah Anda yakin ingin menghapus produk ini dari katalog?",
+          onConfirm: () => {
+            setProducts(products.filter(p => p.id !== productId));
+            showToast("Produk berhasil dihapus!", "info");
+          }
+        });
+      };
+
+      const openVariationPopup = (type) => {
+        setVariationPopup(type);
+        setNewVariationValue("");
+      };
+
+      const handleAddVariationValue = () => {
+        if (!newVariationValue.trim()) return;
+        
+        if (variationPopup === 'sizes') {
+          if (productForm.sizes.includes(newVariationValue.trim())) {
+            showToast("Varian sudah ada!", "error");
+            return;
+          }
+          setProductForm({
+            ...productForm,
+            sizes: [...productForm.sizes, newVariationValue.trim()]
+          });
+        } else if (variationPopup === 'colors') {
+          if (productForm.colors.includes(newVariationValue.trim())) {
+            showToast("Warna sudah ada!", "error");
+            return;
+          }
+          setProductForm({
+            ...productForm,
+            colors: [...productForm.colors, newVariationValue.trim()]
+          });
+        }
+        
+        setNewVariationValue("");
+        showToast("Varian ditambahkan", "success");
+      };
+
+      const handleRemoveVariationValue = (type, valueToRemove) => {
+        if (type === 'sizes') {
+          setProductForm({
+            ...productForm,
+            sizes: productForm.sizes.filter(v => v !== valueToRemove)
+          });
+        } else {
+          setProductForm({
+            ...productForm,
+            colors: productForm.colors.filter(v => v !== valueToRemove)
+          });
+        }
+        showToast("Varian dihapus", "info");
+      };
+
+      // Image manager actions
+      const handleAddImage = () => {
+        if (!newImageUrl.trim()) return;
+        if (productForm.images.includes(newImageUrl.trim())) {
+          showToast("URL Foto sudah terdaftar!", "error");
+          return;
+        }
+        setProductForm({
+          ...productForm,
+          images: [...productForm.images, newImageUrl.trim()]
+        });
+        setNewImageUrl("");
+        showToast("URL Foto ditambahkan", "success");
+      };
+
+      const handleRemoveImage = (urlToRemove) => {
+        setProductForm({
+          ...productForm,
+          images: productForm.images.filter(img => img !== urlToRemove)
+        });
+        showToast("Foto berhasil dihapus", "info");
+      };
+
+      const handleAddCategory = (e) => {
+        e.preventDefault();
+        const cleanCategory = newCategoryInput.trim();
+        if (!cleanCategory) return;
+
+        if (categories.some(c => c.toLowerCase() === cleanCategory.toLowerCase())) {
+          showToast("Kategori sudah ada!", "error");
+          return;
+        }
+
+        setCategories([...categories, cleanCategory]);
+        setNewCategoryInput("");
+        showToast(`Kategori "${cleanCategory}" berhasil ditambahkan!`, "success");
+      };
+
+      const handleDeleteCategory = (categoryName) => {
+        setConfirmModal({
+          title: "Hapus Kategori",
+          message: `Apakah Anda yakin ingin menghapus kategori "${categoryName}"? Produk dalam kategori ini tidak terhapus, tetapi filternya akan dinonaktifkan.`,
+          onConfirm: () => {
+            setCategories(categories.filter(c => c !== categoryName));
+            if (activeCategory === categoryName) {
+              setActiveCategory("Semua");
+            }
+            showToast(`Kategori "${categoryName}" berhasil dihapus!`, "info");
+          }
+        });
+      };
+
+      const openBannerForm = (banner = null) => {
+        if (banner) {
+          setBannerForm(banner);
+          setIsEditingBanner(true);
+        } else {
+          setBannerForm({
+            id: null,
+            title: '',
+            subtitle: '',
+            discount: '',
+            image: '',
+            btnText: 'Belanja Sekarang',
+            tagline: 'Koleksi Terbaru'
+          });
+          setIsEditingBanner(false);
+        }
+      };
+
+      const handleSaveBanner = (e) => {
+        e.preventDefault();
+        if (!bannerForm.image || !bannerForm.title) {
+          showToast("URL Gambar dan Judul wajib diisi!", "error");
+          return;
+        }
+
+        if (isEditingBanner) {
+          setBanners(banners.map(b => b.id === bannerForm.id ? bannerForm : b));
+          showToast("Banner berhasil diperbarui!", "success");
+        } else {
+          const newBanner = {
+            ...bannerForm,
+            id: Date.now()
+          };
+          setBanners([...banners, newBanner]);
+          showToast("Banner baru berhasil ditambahkan!", "success");
+        }
+        setIsEditingBanner(false);
+        setBannerForm({ id: null, title: '', subtitle: '', discount: '', image: '', btnText: 'Belanja Sekarang', tagline: 'Koleksi Terbaru' });
+      };
+
+      const handleDeleteBanner = (bannerId) => {
+        setConfirmModal({
+          title: "Hapus Banner Slideshow",
+          message: "Apakah Anda yakin ingin menghapus slide promosi ini?",
+          onConfirm: () => {
+            setBanners(banners.filter(b => b.id !== bannerId));
+            setCurrentSlide(0);
+            showToast("Banner berhasil dihapus!", "info");
+          }
+        });
+      };
+
+      const handleSaveSettings = (e) => {
+        e.preventDefault();
+        showToast("Profil toko berhasil disimpan!", "success");
+        setAdminTab("list");
+      };
+
+      // Filtering products based on category select
+      const categoryFilteredProducts = products.filter(p => activeCategory === "Semua" || p.category === activeCategory);
+
+      // --- Search Dropdown Filter & Renderer ---
+      const renderSearchDropdown = (query, setQuery, isMobile = false) => {
+        if (!query.trim()) return null;
+        const matching = products.filter(p => 
+          p.name.toLowerCase().includes(query.toLowerCase()) ||
+          p.description.toLowerCase().includes(query.toLowerCase()) ||
+          p.category.toLowerCase().includes(query.toLowerCase())
+        );
+
+        return (
+          <div className={`absolute top-full left-0 right-0 mt-2 z-50 rounded-2xl shadow-2xl border max-h-72 sm:max-h-96 overflow-y-auto ${
+            theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <div className={`p-3 font-bold text-[10px] uppercase tracking-wider border-b ${
+              theme === 'dark' ? 'text-slate-400 border-slate-800' : 'text-slate-500 border-slate-100'
+            }`}>
+              Hasil Pencarian ({matching.length})
+            </div>
+            {matching.length > 0 ? (
+              <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                {matching.map(product => (
+                  <div 
+                    key={product.id}
+                    onClick={() => {
+                      setSelectedProduct(product);
+                      setActiveImageIndex(0);
+                      setQuery(""); // Reset query to close popup
+                      if (isMobile) setIsMobileSearchOpen(false);
+                    }}
+                    className={`p-3 flex items-center gap-3 cursor-pointer transition-colors ${
+                      theme === 'dark' ? 'hover:bg-slate-800/60' : 'hover:bg-slate-50'
+                    }`}
+                  >
+                    <img src={product.images[0]} alt={product.name} className="w-12 h-12 rounded-lg object-cover bg-slate-150 shrink-0" />
+                    <div className="flex-1 min-w-0">
+                      <h4 className={`font-bold text-xs truncate ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>{product.name}</h4>
+                      <p className={`text-[10px] font-semibold ${theme === 'dark' ? 'text-slate-400' : 'text-slate-400'}`}>{product.category}</p>
+                      <p className={`text-xs font-black mt-0.5 ${theme === 'dark' ? 'text-indigo-400' : 'text-indigo-600'}`}>Rp {product.price.toLocaleString('id-ID')}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="p-6 text-center text-xs text-slate-400 italic">Tidak ada produk cocok</div>
+            )}
+          </div>
+        );
+      };
+
+      return (
+        <div className={`min-h-screen font-poppins flex flex-col transition-colors duration-300 ${
+          theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-800'
+        }`}>
+          
+          {/* 1. Announcement Bar */}
+          <div className={`text-[10px] md:text-xs py-2.5 px-4 text-center font-medium tracking-wider flex items-center justify-center gap-2 ${
+            theme === 'dark' ? 'bg-slate-900 text-slate-200' : 'bg-slate-950 text-white'
+          }`}>
+            <Sparkles size={13} className="text-amber-400 animate-pulse" />
+            <span className="uppercase">{storeSettings.announcement}</span>
+            <Sparkles size={13} className="text-amber-400 animate-pulse" />
+          </div>
+
+          {/* 2. Header Bar */}
+          <header className={`sticky top-0 z-40 backdrop-blur-md shadow-xs border-b transition-colors duration-300 ${
+            theme === 'dark' ? 'bg-slate-900/95 border-slate-800' : 'bg-white/95 border-slate-100'
+          }`}>
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+              
+              {/* Dynamic Logo Brand */}
+              <div onClick={() => setIsAdminMode(false)} className="flex items-center gap-3 cursor-pointer group shrink-0">
+                {storeSettings.logoType === "image" && storeSettings.logoImageUrl ? (
+                  <img 
+                    src={storeSettings.logoImageUrl} 
+                    alt="Store Logo" 
+                    className="w-11 h-11 rounded-xl object-cover shadow-xs group-hover:scale-105 transition-transform duration-300"
+                  />
+                ) : (
+                  <div className={`w-11 h-11 ${storeSettings.logoColor} rounded-xl flex items-center justify-center text-white font-black text-xl shadow-xs transform group-hover:scale-105 transition-all duration-300`}>
+                    {storeSettings.logoText}
+                  </div>
+                )}
+                <div className="flex flex-col">
+                  <span className={`text-base md:text-lg font-extrabold tracking-tight transition-colors ${
+                    theme === 'dark' ? 'text-white group-hover:text-slate-300' : 'text-slate-900 group-hover:text-slate-700'
+                  }`}>
+                    {storeSettings.name}
+                  </span>
+                  <span className="text-[9px] text-slate-400 tracking-widest uppercase font-bold -mt-1">
+                    {storeSettings.tagline}
+                  </span>
+                </div>
+              </div>
+
+              {/* Desktop Search Bar with Real-Time Dropdown (Hanya Tampil di Mode Toko) */}
+              {!isAdminMode && (
+                <div className="hidden md:flex flex-1 max-w-sm relative">
+                  <input 
+                    type="text" 
+                    placeholder="Cari produk..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className={`w-full pl-10 pr-4 py-2 rounded-full border transition-all text-xs ${
+                      theme === 'dark' 
+                        ? 'bg-slate-800 border-slate-700 text-white focus:ring-1 focus:ring-slate-500' 
+                        : 'bg-slate-50 border-slate-200 text-slate-800 focus:ring-1 focus:ring-slate-900 focus:bg-white'
+                    }`}
+                  />
+                  <SearchIcon className="absolute left-3.5 top-3 text-slate-400" size={14} />
+                  {searchQuery && (
+                    <button onClick={() => setSearchQuery("")} className="absolute right-3.5 top-2.5 text-slate-400 hover:text-slate-600">
+                      <XIcon size={14} />
+                    </button>
+                  )}
+                  {/* SEARCH RESULTS DROPDOWN FOR DESKTOP */}
+                  {renderSearchDropdown(searchQuery, setSearchQuery, false)}
+                </div>
+              )}
+
+              {/* Utility Nav Controls */}
+              <div className="flex items-center gap-2">
+                
+                {/* Mobile Search Icon Trigger (Hanya Tampil di Toko) */}
+                {!isAdminMode && (
+                  <button 
+                    onClick={() => setIsMobileSearchOpen(!isMobileSearchOpen)}
+                    className={`p-2 rounded-full md:hidden border transition-all ${
+                      theme === 'dark' ? 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200' : 'bg-white hover:bg-slate-100 border-slate-200 text-slate-700'
+                    }`}
+                    title="Cari Produk"
+                  >
+                    <SearchIcon size={16} />
+                  </button>
+                )}
+
+                {/* Theme Toggle Sun/Moon Icon */}
+                <button
+                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                  className={`p-2.5 rounded-full border transition-all ${
+                    theme === 'dark' 
+                      ? 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-yellow-400' 
+                      : 'bg-white hover:bg-slate-100 border-slate-200 text-slate-700'
+                  }`}
+                  title={theme === 'dark' ? 'Ganti Mode Terang' : 'Ganti Mode Gelap'}
+                >
+                  {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+                </button>
+
+                {/* Security Password Lock Admin Trigger */}
+                <button 
+                  onClick={handleLockClick}
+                  className={`p-2.5 rounded-full border transition-all ${
+                    isAdminMode 
+                      ? 'bg-red-600 text-white border-red-700 shadow-md' 
+                      : theme === 'dark' ? 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-100' : 'bg-white hover:bg-slate-100 border-slate-200 text-slate-700'
+                  }`}
+                  title={isAdminMode ? "Keluar Mode Admin" : "Masuk Mode Admin"}
+                >
+                  {isAdminMode ? <Unlock size={15} /> : <Lock size={15} />}
+                </button>
+
+                {isAdminMode && (
+                  <span className="hidden sm:inline-flex px-3 py-1 bg-amber-500 text-slate-950 text-[10px] font-black rounded-full uppercase tracking-wider animate-pulse">
+                    Admin
+                  </span>
+                )}
+              </div>
+
+            </div>
+
+            {/* Mobile Expandable Search Bar Overlay */}
+            {isMobileSearchOpen && !isAdminMode && (
+              <div className={`md:hidden px-4 py-3 border-t relative transition-colors duration-300 ${
+                theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'
+              }`}>
+                <div className="relative">
+                  <input 
+                    type="text" 
+                    placeholder="Ketik kata kunci pencarian..."
+                    autoFocus
+                    value={mobileSearchQuery}
+                    onChange={(e) => setMobileSearchQuery(e.target.value)}
+                    className={`w-full pl-10 pr-10 py-2 rounded-xl text-xs border focus:outline-none ${
+                      theme === 'dark' 
+                        ? 'bg-slate-800 border-slate-700 text-white' 
+                        : 'bg-slate-50 border-slate-200 text-slate-800'
+                    }`}
+                  />
+                  <SearchIcon className="absolute left-3.5 top-2.5 text-slate-400" size={14} />
+                  {mobileSearchQuery && (
+                    <button onClick={() => setMobileSearchQuery("")} className="absolute right-3.5 top-2.5 text-slate-400 hover:text-slate-600">
+                      <XIcon size={14} />
+                    </button>
+                  )}
+                </div>
+                {/* SEARCH RESULTS DROPDOWN FOR MOBILE */}
+                {renderSearchDropdown(mobileSearchQuery, setMobileSearchQuery, true)}
+              </div>
+            )}
+          </header>
+
+          {/* 3. Main Dashboard Body Routing */}
+          {isAdminMode ? (
+            
+            /* ==================== CONTROL PANEL ADMIN SCREEN ==================== */
+            <div className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
+              
+              {/* Header Panel */}
+              <div className={`rounded-3xl p-6 sm:p-8 mb-8 shadow-md relative overflow-hidden transition-all ${
+                theme === 'dark' ? 'bg-slate-900 text-white' : 'bg-slate-900 text-white'
+              }`}>
+                <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+                  <div>
+                    <span className="text-[10px] font-bold text-slate-300 uppercase tracking-widest bg-white/10 px-3 py-1 rounded-md border border-white/15">
+                      Sistem Administrator
+                    </span>
+                    <h2 className="text-2xl font-black mt-2 tracking-tight">
+                      Manajemen Kontrol Mandiri
+                    </h2>
+                    <p className="text-xs text-slate-400 mt-1">
+                      Kustomisasi logo, kategori dinamis, visual banner promosi, serta katalog produk secara real-time.
+                    </p>
+                  </div>
+                  
+                  {/* Admin Nav Sub-tabs */}
+                  <div className="flex flex-wrap gap-2 shrink-0">
+                    <button 
+                      onClick={() => setAdminTab("list")}
+                      className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all ${adminTab === 'list' ? 'bg-white text-slate-900' : 'bg-white/10 hover:bg-white/20'}`}
+                    >
+                      Katalog Produk
+                    </button>
+                    <button 
+                      onClick={() => openProductForm()}
+                      className="px-3 py-2 bg-slate-100 hover:bg-white text-slate-950 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5"
+                    >
+                      <PlusCircle size={14} />
+                      Tambah Produk
+                    </button>
+                    <button 
+                      onClick={() => { setAdminTab("banners"); openBannerForm(); }}
+                      className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all ${adminTab === 'banners' ? 'bg-white text-slate-900' : 'bg-white/10 hover:bg-white/20'}`}
+                    >
+                      Atur Slideshow
+                    </button>
+                    <button 
+                      onClick={() => setAdminTab("categories")}
+                      className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all ${adminTab === 'categories' ? 'bg-white text-slate-900' : 'bg-white/10 hover:bg-white/20'}`}
+                    >
+                      Atur Kategori
+                    </button>
+                    <button 
+                      onClick={() => setAdminTab("settings")}
+                      className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all ${adminTab === 'settings' ? 'bg-white text-slate-900' : 'bg-white/10 hover:bg-white/20'}`}
+                    >
+                      Info Toko
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Sub-Tab 1: List Products (Table CRUD view) */}
+              {adminTab === "list" && (
+                <div className={`rounded-3xl shadow-xs border overflow-hidden transition-colors ${
+                  theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'
+                }`}>
+                  <div className={`p-6 border-b flex justify-between items-center ${
+                    theme === 'dark' ? 'bg-slate-900/50 border-slate-800' : 'bg-slate-50/50 border-slate-100'
+                  }`}>
+                    <h3 className="font-extrabold text-sm">Produk Aktif ({products.length})</h3>
+                    <span className="text-xs text-slate-400">Gunakan link eksternal untuk mengalihkan tombol Beli</span>
+                  </div>
+                  
+                  <div className="overflow-x-auto scrollbar-none">
+                    <table className="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr className={`border-b uppercase font-bold ${
+                          theme === 'dark' ? 'text-slate-400 border-slate-800 bg-slate-900/30' : 'text-slate-400 border-slate-150 bg-slate-50/30'
+                        }`}>
+                          <th className="p-4">Info Produk</th>
+                          <th className="p-4">Kategori</th>
+                          <th className="p-4">Harga Resmi</th>
+                          <th className="p-4">Link Pembelian</th>
+                          <th className="p-4 text-center">Aksi</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                        {products.map((product) => (
+                          <tr key={product.id} className={`${theme === 'dark' ? 'hover:bg-slate-800/20' : 'hover:bg-slate-50/50'} transition-colors`}>
+                            <td className="p-4 flex gap-3 items-center min-w-[250px]">
+                              <div className="w-12 h-12 rounded-lg overflow-hidden bg-slate-100 border border-slate-250 shrink-0">
+                                <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover" />
+                              </div>
+                              <div>
+                                <h4 className="font-bold line-clamp-1">{product.name}</h4>
+                                <div className="flex gap-1.5 items-center mt-1">
+                                  <span className={`text-[9px] px-2 py-0.5 rounded font-bold ${theme === 'dark' ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-500'}`}>
+                                    {product.images.length} Foto
+                                  </span>
+                                  {product.badge && (
+                                    <span className="text-[9px] bg-indigo-600 text-white px-2 py-0.5 rounded font-bold">
+                                      {product.badge}
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+                            </td>
+                            <td className="p-4">
+                              <span className={`px-2.5 py-1 rounded-full font-semibold ${theme === 'dark' ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-700'}`}>
+                                {product.category}
+                              </span>
+                            </td>
+                            <td className="p-4 font-bold">
+                              Rp {product.price.toLocaleString('id-ID')}
+                            </td>
+                            <td className="p-4 max-w-[200px]">
+                              <a 
+                                href={product.purchaseUrl} 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="text-slate-400 hover:underline flex items-center gap-1 font-bold"
+                              >
+                                <ExternalLink size={11} />
+                                <span className="truncate block max-w-[150px]">{product.purchaseUrl}</span>
+                              </a>
+                            </td>
+                            <td className="p-4 text-center">
+                              <div className="flex items-center justify-center gap-2">
+                                <button
+                                  onClick={() => openProductForm(product)}
+                                  className={`p-1.5 rounded-lg transition-all ${theme === 'dark' ? 'bg-slate-800 text-slate-300 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+                                  title="Edit Produk"
+                                >
+                                  <Edit size={13} />
+                                </button>
+                                <button
+                                  onClick={() => handleDeleteProduct(product.id)}
+                                  className="p-1.5 bg-red-50 text-red-500 hover:bg-red-500 hover:text-white rounded-lg transition-all"
+                                  title="Hapus"
+                                >
+                                  <Trash2 size={13} />
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {/* Sub-Tab 2: Add/Edit Product Form */}
+              {adminTab === "form" && (
+                <div className={`rounded-3xl shadow-xs border p-6 sm:p-8 max-w-3xl mx-auto transition-colors ${
+                  theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'
+                }`}>
+                  <div className={`flex justify-between items-center mb-6 pb-4 border-b ${theme === 'dark' ? 'border-slate-800' : 'border-slate-100'}`}>
+                    <div>
+                      <h3 className="text-base font-extrabold">
+                        {editingProduct ? `Edit: ${editingProduct.name}` : 'Tambah Produk Baru'}
+                      </h3>
+                      <p className="text-xs text-slate-400 mt-0.5">Atur detail data produk beserta foto ganda dan link transaksi.</p>
+                    </div>
+                    <button 
+                      onClick={() => setAdminTab("list")}
+                      className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${theme === 'dark' ? 'hover:bg-slate-800 text-slate-400' : 'hover:bg-slate-100 text-slate-400'}`}
+                    >
+                      <XIcon size={16} />
+                    </button>
+                  </div>
+
+                  <form onSubmit={handleSaveProduct} className="space-y-5 text-xs">
+                    
+                    <div>
+                      <label className="text-[11px] font-bold block mb-1.5">Nama Produk *</label>
+                      <input 
+                        type="text" 
+                        required
+                        placeholder="Contoh: Kemeja Linen Premium"
+                        value={productForm.name}
+                        onChange={(e) => setProductForm({...productForm, name: e.target.value})}
+                        className={`w-full px-4 py-2.5 rounded-xl border focus:outline-none focus:ring-1 ${
+                          theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white focus:ring-slate-500' : 'bg-slate-50 border-slate-200 focus:ring-slate-900 focus:bg-white'
+                        }`}
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="text-[11px] font-bold block mb-1.5">Harga Rupiah *</label>
+                        <input 
+                          type="number" 
+                          required
+                          placeholder="Contoh: 150000"
+                          value={productForm.price}
+                          onChange={(e) => setProductForm({...productForm, price: e.target.value})}
+                          className={`w-full px-4 py-2.5 rounded-xl border focus:outline-none focus:ring-1 font-bold ${
+                            theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white focus:ring-slate-500' : 'bg-slate-50 border-slate-200 focus:ring-slate-900 focus:bg-white'
+                          }`}
+                        />
+                      </div>
+
+                      <div>
+                        <label className="text-[11px] font-bold block mb-1.5">Kategori *</label>
+                        <select 
+                          value={productForm.category}
+                          onChange={(e) => setProductForm({...productForm, category: e.target.value})}
+                          className={`w-full px-4 py-2.5 rounded-xl border focus:outline-none focus:ring-1 font-semibold ${
+                            theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white focus:ring-slate-500' : 'bg-slate-50 border-slate-200 focus:ring-slate-900 focus:bg-white text-slate-700'
+                          }`}
+                        >
+                          {categories.map((cat) => (
+                            <option key={cat} value={cat}>{cat}</option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    {/* INTERACTIVE PHOTOS MANAGER WITH POPUP */}
+                    <div className={`p-4 rounded-2xl border transition-colors ${theme === 'dark' ? 'bg-slate-800/40 border-slate-700' : 'bg-slate-50 border-slate-200'}`}>
+                      <div className="flex justify-between items-center mb-3">
+                        <label className="text-[11px] font-bold flex items-center gap-1.5">
+                          <ImageIcon size={13} />
+                          Galeri Foto Produk ({productForm.images.length} Foto) *
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() => setIsImageManagerOpen(true)}
+                          className={`px-3 py-1.5 rounded-lg text-[10px] font-bold border transition-all ${
+                            theme === 'dark' ? 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-white' : 'bg-white hover:bg-slate-100 border-slate-250 text-slate-850 shadow-xs'
+                          }`}
+                        >
+                          + Kelola Foto
+                        </button>
+                      </div>
+
+                      {/* Photo Thumbnails Display Grid */}
+                      {productForm.images.length > 0 ? (
+                        <div className="flex flex-wrap gap-3">
+                          {productForm.images.map((imgUrl, index) => (
+                            <div key={index} className="relative w-16 h-16 rounded-xl overflow-hidden border border-slate-250 bg-slate-100 group shrink-0 shadow-xs">
+                              <img src={imgUrl} alt="" className="w-full h-full object-cover" />
+                              <button
+                                type="button"
+                                onClick={() => handleRemoveImage(imgUrl)}
+                                className="absolute inset-0 bg-red-600/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                                title="Hapus Foto"
+                              >
+                                <Trash2 size={13} />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="text-[10px] text-slate-400 italic">Belum ada foto ditambahkan. Silakan klik Kelola Foto untuk memulai.</div>
+                      )}
+                    </div>
+
+                    <div className={`p-4 rounded-2xl border ${theme === 'dark' ? 'bg-slate-800/40 border-slate-700' : 'bg-slate-50 border-slate-200'}`}>
+                      <label className="text-[11px] font-bold flex items-center gap-1.5 mb-1.5">
+                        <ShoppingBag size={13} />
+                        Link URL Pembelian Resmi (Beli Sekarang) *
+                      </label>
+                      <input 
+                        type="url" 
+                        required
+                        placeholder="https://toko-resmi.com/produk/..."
+                        value={productForm.purchaseUrl}
+                        onChange={(e) => setProductForm({...productForm, purchaseUrl: e.target.value})}
+                        className={`w-full px-4 py-2.5 rounded-xl border focus:outline-none focus:ring-1 ${
+                          theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white focus:ring-slate-500' : 'bg-slate-50 border-slate-200 focus:ring-slate-900 focus:bg-white'
+                        }`}
+                      />
+                      <p className="text-[10px] text-slate-400 mt-1.5 font-medium">
+                        * Pembeli akan langsung diarahkan ke tautan ini di tab baru setelah mengklik tombol belanja.
+                      </p>
+                    </div>
+
+                    {/* INTERACTIVE VARIATIONS SECTION (POP-UP TAG BUILDER) */}
+                    <div className={`grid grid-cols-1 sm:grid-cols-2 gap-6 p-4 rounded-2xl border ${theme === 'dark' ? 'bg-slate-800/40 border-slate-700' : 'bg-slate-50 border-slate-100'}`}>
+                      
+                      {/* Variations sizes tag container */}
+                      <div>
+                        <div className="flex justify-between items-center mb-2">
+                          <label className="text-[11px] font-bold text-slate-400">Variasi Ukuran / Jenis</label>
+                          <button 
+                            type="button"
+                            onClick={() => openVariationPopup('sizes')}
+                            className={`text-[10px] font-extrabold flex items-center gap-1 hover:underline ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}
+                          >
+                            <PlusCircle size={12} />
+                            Kelola Ukuran
+                          </button>
+                        </div>
+                        
+                        <div className={`flex flex-wrap gap-1.5 min-h-[40px] p-2 bg-white rounded-xl border ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+                          {productForm.sizes.length > 0 ? (
+                            productForm.sizes.map(sz => (
+                              <span key={sz} className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold border ${
+                                theme === 'dark' ? 'bg-slate-800 border-slate-700 text-slate-200' : 'bg-slate-100 border-slate-150 text-slate-800'
+                              }`}>
+                                {sz}
+                                <button 
+                                  type="button" 
+                                  onClick={() => handleRemoveVariationValue('sizes', sz)}
+                                  className="text-slate-400 hover:text-red-500 font-bold ml-1"
+                                >
+                                  ×
+                                </button>
+                              </span>
+                            ))
+                          ) : (
+                            <span className="text-slate-400 text-[10px] italic p-1">Belum ada variasi ukuran</span>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Variations colors tag container */}
+                      <div>
+                        <div className="flex justify-between items-center mb-2">
+                          <label className="text-[11px] font-bold text-slate-400">Pilihan Warna</label>
+                          <button 
+                            type="button"
+                            onClick={() => openVariationPopup('colors')}
+                            className={`text-[10px] font-extrabold flex items-center gap-1 hover:underline ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}
+                          >
+                            <PlusCircle size={12} />
+                            Kelola Warna
+                          </button>
+                        </div>
+                        
+                        <div className={`flex flex-wrap gap-1.5 min-h-[40px] p-2 bg-white rounded-xl border ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+                          {productForm.colors.length > 0 ? (
+                            productForm.colors.map(col => (
+                              <span key={col} className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold border ${
+                                theme === 'dark' ? 'bg-slate-800 border-slate-700 text-slate-200' : 'bg-slate-100 border-slate-150 text-slate-800'
+                              }`}>
+                                {col}
+                                <button 
+                                  type="button" 
+                                  onClick={() => handleRemoveVariationValue('colors', col)}
+                                  className="text-slate-400 hover:text-red-500 font-bold ml-1"
+                                >
+                                  ×
+                                </button>
+                              </span>
+                            ))
+                          ) : (
+                            <span className="text-slate-400 text-[10px] italic p-1">Belum ada variasi warna</span>
+                          )}
+                        </div>
+                      </div>
+
+                    </div>
+
+                    <div>
+                      <label className="text-[11px] font-bold block mb-1.5">Deskripsi Lengkap *</label>
+                      <textarea 
+                        rows="3"
+                        required
+                        placeholder="Tulis deskripsi material, kecocokan, dan panduan ukuran di sini..."
+                        value={productForm.description}
+                        onChange={(e) => setProductForm({...productForm, description: e.target.value})}
+                        className={`w-full px-4 py-2.5 rounded-xl border focus:outline-none focus:ring-1 ${
+                          theme === 'dark' ? 'bg-slate-800 border-slate-700 text-slate-300 focus:ring-slate-500' : 'bg-slate-50 border-slate-200 focus:ring-slate-900 focus:bg-white text-slate-600'
+                        }`}
+                      ></textarea>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label className="text-[11px] font-bold block mb-1.5">Teks Badge (Contoh: Diskon 30%)</label>
+                        <input 
+                          type="text" 
+                          placeholder="Best Seller, Promo"
+                          value={productForm.badge}
+                          onChange={(e) => setProductForm({...productForm, badge: e.target.value})}
+                          className={`w-full px-4 py-2.5 rounded-xl border focus:outline-none focus:ring-1 ${
+                            theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white focus:ring-slate-500' : 'bg-slate-50 border-slate-200 focus:ring-slate-900 focus:bg-white'
+                          }`}
+                        />
+                      </div>
+
+                      <div className="flex items-center gap-2 mt-8">
+                        <input 
+                          type="checkbox" 
+                          id="isNew"
+                          checked={productForm.isNew}
+                          onChange={(e) => setProductForm({...productForm, isNew: e.target.checked})}
+                          className="w-4 h-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900 cursor-pointer"
+                        />
+                        <label htmlFor="isNew" className="font-bold cursor-pointer">
+                          Tandai sebagai Produk Baru
+                        </label>
+                      </div>
+                    </div>
+
+                    <div className="border-t border-slate-100 dark:border-slate-800 pt-6 flex gap-3 justify-end">
+                      <button
+                        type="button"
+                        onClick={() => setAdminTab("list")}
+                        className={`px-6 py-2.5 border rounded-xl font-bold transition-all ${
+                          theme === 'dark' ? 'border-slate-700 hover:bg-slate-800 text-slate-300' : 'border-slate-200 hover:bg-slate-100 text-slate-600'
+                        }`}
+                      >
+                        Batal
+                      </button>
+                      <button
+                        type="submit"
+                        className="px-6 py-2.5 bg-slate-900 hover:bg-slate-850 dark:bg-slate-100 dark:hover:bg-white dark:text-slate-950 text-white rounded-xl font-bold transition-all shadow-md"
+                      >
+                        Simpan Produk
+                      </button>
+                    </div>
+
+                  </form>
+                </div>
+              )}
+
+              {/* Sub-Tab 3: Slideshow Banners Manager */}
+              {adminTab === "banners" && (
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                  
+                  <div className={`p-6 rounded-3xl border shadow-xs text-xs transition-colors ${
+                    theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'
+                  }`}>
+                    <h3 className="font-extrabold text-sm mb-1">
+                      {isEditingBanner ? "Edit Slide Banner" : "Tambah Slide Banner"}
+                    </h3>
+                    <p className="text-slate-400 mb-4">Ubah gambar slideshow & teks berjalan promo.</p>
+                    
+                    <form onSubmit={handleSaveBanner} className="space-y-4">
+                      <div>
+                        <label className="font-bold block text-slate-400 mb-1">URL Gambar Banner *</label>
+                        <input 
+                          type="url" 
+                          required
+                          placeholder="https://images.unsplash.com/photo-..."
+                          value={bannerForm.image}
+                          onChange={(e) => setBannerForm({...bannerForm, image: e.target.value})}
+                          className={`w-full px-3 py-2 rounded-xl border font-mono text-[10px] focus:outline-none focus:ring-1 ${
+                            theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white focus:ring-slate-500' : 'bg-slate-50 border-slate-200 focus:ring-slate-900 focus:bg-white'
+                          }`}
+                        />
+                      </div>
+                      <div>
+                        <label className="font-bold block text-slate-400 mb-1">Judul Utama *</label>
+                        <input 
+                          type="text" 
+                          required
+                          placeholder="Contoh: Koleksi Fashion Terbaru"
+                          value={bannerForm.title}
+                          onChange={(e) => setBannerForm({...bannerForm, title: e.target.value})}
+                          className={`w-full px-3 py-2 rounded-xl border font-bold focus:outline-none focus:ring-1 ${
+                            theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white focus:ring-slate-500' : 'bg-slate-50 border-slate-200 focus:ring-slate-900 focus:bg-white'
+                          }`}
+                        />
+                      </div>
+                      <div>
+                        <label className="font-bold block text-slate-400 mb-1">Sub-judul / Deskripsi Pendek</label>
+                        <input 
+                          type="text" 
+                          placeholder="Contoh: Tampil Modis Setiap Hari"
+                          value={bannerForm.subtitle}
+                          onChange={(e) => setBannerForm({...bannerForm, subtitle: e.target.value})}
+                          className={`w-full px-3 py-2 rounded-xl border focus:outline-none focus:ring-1 ${
+                            theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white focus:ring-slate-500' : 'bg-slate-50 border-slate-200 focus:ring-slate-900 focus:bg-white'
+                          }`}
+                        />
+                      </div>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
+                          <label className="font-bold block text-slate-400 mb-1">Teks Diskon</label>
+                          <input 
+                            type="text" 
+                            placeholder="Diskon 50%"
+                            value={bannerForm.discount}
+                            onChange={(e) => setBannerForm({...bannerForm, discount: e.target.value})}
+                            className={`w-full px-3 py-2 rounded-xl border focus:outline-none focus:ring-1 ${
+                              theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white focus:ring-slate-500' : 'bg-slate-50 border-slate-200 focus:ring-slate-900 focus:bg-white'
+                            }`}
+                          />
+                        </div>
+                        <div>
+                          <label className="font-bold block text-slate-400 mb-1">Teks Tombol</label>
+                          <input 
+                            type="text" 
+                            placeholder="Belanja Sekarang"
+                            value={bannerForm.btnText}
+                            onChange={(e) => setBannerForm({...bannerForm, btnText: e.target.value})}
+                            className={`w-full px-3 py-2 rounded-xl border font-semibold focus:outline-none focus:ring-1 ${
+                              theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white focus:ring-slate-500' : 'bg-slate-50 border-slate-200 focus:ring-slate-900 focus:bg-white'
+                            }`}
+                          />
+                        </div>
+                      </div>
+                      <div>
+                        <label className="font-bold block text-slate-400 mb-1">Tagline Atas</label>
+                        <input 
+                          type="text" 
+                          placeholder="Tren Desain Terkini"
+                          value={bannerForm.tagline}
+                          onChange={(e) => setBannerForm({...bannerForm, tagline: e.target.value})}
+                          className={`w-full px-3 py-2 rounded-xl border focus:outline-none focus:ring-1 ${
+                            theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white focus:ring-slate-500' : 'bg-slate-50 border-slate-200 focus:ring-slate-900 focus:bg-white'
+                          }`}
+                        />
+                      </div>
+
+                      <div className="pt-2 flex gap-2">
+                        {isEditingBanner && (
+                          <button 
+                            type="button" 
+                            onClick={() => openBannerForm()} 
+                            className={`flex-1 py-2 rounded-xl font-bold border ${theme === 'dark' ? 'bg-slate-800 hover:bg-slate-700 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-650'}`}
+                          >
+                            Batal
+                          </button>
+                        )}
+                        <button 
+                          type="submit" 
+                          className="flex-1 py-2 bg-slate-900 hover:bg-slate-850 dark:bg-slate-100 dark:hover:bg-white dark:text-slate-900 text-white rounded-xl font-bold shadow-xs"
+                        >
+                          {isEditingBanner ? "Simpan" : "Tambah"}
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+
+                  <div className={`p-6 rounded-3xl border shadow-xs text-xs transition-colors ${
+                    theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'
+                  }`}>
+                    <h3 className="font-extrabold text-sm mb-4">Daftar Slide Aktif ({banners.length})</h3>
+                    
+                    {banners.length > 0 ? (
+                      <div className="space-y-4">
+                        {banners.map((banner) => (
+                          <div key={banner.id} className={`flex gap-4 p-4 border rounded-2xl transition-all ${
+                            theme === 'dark' ? 'bg-slate-800/40 border-slate-800 hover:bg-slate-800/60' : 'bg-slate-50/50 border-slate-150 hover:bg-slate-50'
+                          }`}>
+                            <div className="w-24 h-16 rounded-xl overflow-hidden bg-slate-100 shrink-0 border border-slate-200">
+                              <img src={banner.image} alt={banner.title} className="w-full h-full object-cover" />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center justify-between gap-2">
+                                <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${theme === 'dark' ? 'bg-slate-800 text-amber-400' : 'bg-amber-100 text-amber-800'}`}>
+                                  {banner.tagline || 'No Tagline'}
+                                </span>
+                                <div className="flex gap-1.5 shrink-0">
+                                  <button 
+                                    onClick={() => openBannerForm(banner)}
+                                    className={`p-1 border rounded transition-all ${theme === 'dark' ? 'bg-slate-900 text-slate-400 hover:text-white border-slate-700' : 'bg-white text-slate-500 hover:text-slate-800 border-slate-200'}`}
+                                    title="Edit"
+                                  >
+                                    <Edit size={12} />
+                                  </button>
+                                  <button 
+                                    onClick={() => handleDeleteBanner(banner.id)}
+                                    className="p-1 text-red-500 hover:text-white hover:bg-red-500 bg-white border border-slate-200 rounded"
+                                    title="Hapus"
+                                  >
+                                    <Trash2 size={12} />
+                                  </button>
+                                </div>
+                              </div>
+                              <h4 className="font-extrabold mt-1 truncate">{banner.title}</h4>
+                              <p className="text-[10px] text-slate-400 truncate mt-0.5">{banner.subtitle}</p>
+                              <div className="flex gap-3 text-[9px] text-slate-500 font-bold mt-2">
+                                <span>Diskon: {banner.discount || '-'}</span>
+                                <span>•</span>
+                                <span>Tombol: {banner.btnText}</span>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="text-center py-10 text-slate-400">Tidak ada slide banner aktif.</div>
+                    )}
+                  </div>
+
+                </div>
+              )}
+
+              {/* Sub-Tab 4: Categories Manager */}
+              {adminTab === "categories" && (
+                <div className={`max-w-xl mx-auto p-6 sm:p-8 rounded-3xl border shadow-xs text-xs transition-colors ${
+                  theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'
+                }`}>
+                  <h3 className="font-extrabold text-sm mb-1">Atur Kategori Produk</h3>
+                  <p className="text-slate-400 mb-6">Tambahkan kategori kustom baru atau hapus yang sudah tidak digunakan.</p>
+
+                  <form onSubmit={handleAddCategory} className="flex gap-2 mb-6">
+                    <input 
+                      type="text" 
+                      required
+                      placeholder="Ketik nama kategori baru (contoh: Tas, Sepatu)"
+                      value={newCategoryInput}
+                      onChange={(e) => setNewCategoryInput(e.target.value)}
+                      className={`flex-1 px-4 py-2.5 rounded-xl border focus:outline-none focus:ring-1 ${
+                        theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white focus:ring-slate-500' : 'bg-slate-50 border-slate-200 focus:ring-slate-900'
+                      }`}
+                    />
+                    <button 
+                      type="submit" 
+                      className="px-5 py-2.5 bg-slate-900 hover:bg-slate-850 dark:bg-white dark:hover:bg-slate-100 dark:text-slate-950 text-white rounded-xl font-bold whitespace-nowrap flex items-center gap-1.5"
+                    >
+                      <PlusCircle size={14} />
+                      Tambah
+                    </button>
+                  </form>
+
+                  <div className={`border rounded-2xl divide-y overflow-hidden ${theme === 'dark' ? 'border-slate-800 divide-slate-800' : 'border-slate-150 divide-slate-100'}`}>
+                    <div className={`p-4 font-bold text-slate-400 ${theme === 'dark' ? 'bg-slate-800/40' : 'bg-slate-50'}`}>Daftar Kategori Aktif ({categories.length})</div>
+                    
+                    {categories.length > 0 ? (
+                      categories.map((cat) => (
+                        <div key={cat} className={`p-4 flex items-center justify-between transition-colors ${theme === 'dark' ? 'bg-slate-900 hover:bg-slate-800/20' : 'bg-white hover:bg-slate-50/50'}`}>
+                          <span className="font-extrabold text-sm">{cat}</span>
+                          <button 
+                            type="button" 
+                            onClick={() => handleDeleteCategory(cat)}
+                            className="p-1.5 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all"
+                            title={`Hapus kategori ${cat}`}
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
+                      ))
+                    ) : (
+                      <div className="p-6 text-center text-slate-400 italic">Belum ada kategori kustom.</div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Sub-Tab 5: Settings Info Toko (Modify logo, text) */}
+              {adminTab === "settings" && (
+                <div className={`rounded-3xl shadow-xs border p-6 sm:p-8 max-w-xl mx-auto transition-colors ${
+                  theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'
+                }`}>
+                  <h3 className="text-base font-extrabold mb-1">Identitas Toko</h3>
+                  <p className="text-xs text-slate-400 mb-6">Ubah logo brand berupa tulisan teks kustom atau tautan gambar URL secara real-time.</p>
+
+                  <form onSubmit={handleSaveSettings} className="space-y-4 text-xs">
+                    
+                    <div>
+                      <label className="text-[11px] font-bold block mb-1.5">Jenis Logo Utama</label>
+                      <div className="grid grid-cols-2 gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setStoreSettings({...storeSettings, logoType: "text"})}
+                          className={`py-2 px-4 rounded-xl border text-center font-bold ${storeSettings.logoType === 'text' ? 'bg-slate-900 text-white border-slate-950' : 'bg-slate-50 hover:bg-slate-100 text-slate-750 border-slate-200'}`}
+                        >
+                          Karakter Teks
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setStoreSettings({...storeSettings, logoType: "image"})}
+                          className={`py-2 px-4 rounded-xl border text-center font-bold ${storeSettings.logoType === 'image' ? 'bg-slate-900 text-white border-slate-950' : 'bg-slate-50 hover:bg-slate-100 text-slate-750 border-slate-200'}`}
+                        >
+                          URL Gambar Logo
+                        </button>
+                      </div>
+                    </div>
+
+                    {storeSettings.logoType === "image" ? (
+                      <div>
+                        <label className="text-[11px] font-bold block mb-1.5">Link URL Logo Gambar *</label>
+                        <input 
+                          type="url" 
+                          required
+                          placeholder="https://tautan-gambar-logo.png"
+                          value={storeSettings.logoImageUrl || ''}
+                          onChange={(e) => setStoreSettings({...storeSettings, logoImageUrl: e.target.value})}
+                          className={`w-full px-4 py-2.5 rounded-xl border focus:outline-none focus:ring-1 font-mono text-[10px] ${
+                            theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200'
+                          }`}
+                        />
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <label className="text-[11px] font-bold block mb-1.5">Huruf Logo (Maks 2)</label>
+                          <input 
+                            type="text" 
+                            maxLength="2"
+                            value={storeSettings.logoText}
+                            onChange={(e) => setStoreSettings({...storeSettings, logoText: e.target.value})}
+                            className={`w-full px-4 py-2.5 rounded-xl border focus:outline-none focus:ring-1 font-black ${
+                              theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200'
+                            }`}
+                          />
+                        </div>
+                        <div>
+                          <label className="text-[11px] font-bold block mb-1.5">Warna Latar Logo</label>
+                          <select 
+                            value={storeSettings.logoColor}
+                            onChange={(e) => setStoreSettings({...storeSettings, logoColor: e.target.value})}
+                            className={`w-full px-4 py-2.5 rounded-xl border focus:outline-none focus:ring-1 font-semibold ${
+                              theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-700 bg-white'
+                            }`}
+                          >
+                            <option value="bg-slate-900">Slate (Hitam Klasik)</option>
+                            <option value="bg-indigo-600">Indigo (Biru Modern)</option>
+                            <option value="bg-rose-600">Rose (Merah Elegan)</option>
+                            <option value="bg-emerald-600">Emerald (Hijau Alam)</option>
+                          </select>
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label className="text-[11px] font-bold block mb-1.5">Nama Toko Utama</label>
+                        <input 
+                          type="text" 
+                          value={storeSettings.name}
+                          onChange={(e) => setStoreSettings({...storeSettings, name: e.target.value.toUpperCase()})}
+                          className={`w-full px-4 py-2.5 rounded-xl border focus:outline-none focus:ring-1 font-bold ${
+                            theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200'
+                          }`}
+                        />
+                      </div>
+                      <div>
+                        <label className="text-[11px] font-bold block mb-1.5">Tagline / Slogan</label>
+                        <input 
+                          type="text" 
+                          value={storeSettings.tagline}
+                          onChange={(e) => setStoreSettings({...storeSettings, tagline: e.target.value})}
+                          className={`w-full px-4 py-2.5 rounded-xl border focus:outline-none focus:ring-1 ${
+                            theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-650'
+                          }`}
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="text-[11px] font-bold block mb-1.5">Teks Berjalan Pengumuman Atas</label>
+                      <input 
+                        type="text" 
+                        value={storeSettings.announcement}
+                        onChange={(e) => setStoreSettings({...storeSettings, announcement: e.target.value})}
+                        className={`w-full px-4 py-2.5 rounded-xl border focus:outline-none focus:ring-1 ${
+                          theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-650'
+                        }`}
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="text-[11px] font-bold block mb-1.5">WhatsApp / No. HP</label>
+                        <input 
+                          type="text" 
+                          value={storeSettings.phone}
+                          onChange={(e) => setStoreSettings({...storeSettings, phone: e.target.value})}
+                          className={`w-full px-4 py-2.5 rounded-xl border focus:outline-none focus:ring-1 ${
+                            theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200'
+                          }`}
+                        />
+                      </div>
+                      <div>
+                        <label className="text-[11px] font-bold block mb-1.5">Email Toko</label>
+                        <input 
+                          type="email" 
+                          value={storeSettings.email}
+                          onChange={(e) => setStoreSettings({...storeSettings, email: e.target.value})}
+                          className={`w-full px-4 py-2.5 rounded-xl border focus:outline-none focus:ring-1 ${
+                            theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200'
+                          }`}
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="text-[11px] font-bold block mb-1.5">Alamat Fisik</label>
+                      <textarea 
+                        rows="2"
+                        value={storeSettings.address}
+                        onChange={(e) => setStoreSettings({...storeSettings, address: e.target.value})}
+                        className={`w-full px-4 py-2.5 rounded-xl border focus:outline-none focus:ring-1 ${
+                          theme === 'dark' ? 'bg-slate-800 border-slate-700 text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-600'
+                        }`}
+                      ></textarea>
+                    </div>
+
+                    <div className="border-t border-slate-100 dark:border-slate-800 pt-4 flex justify-end">
+                      <button
+                        type="submit"
+                        className="px-6 py-2.5 bg-slate-900 hover:bg-slate-850 dark:bg-white dark:hover:bg-slate-100 dark:text-slate-950 text-white font-bold rounded-xl shadow-md flex items-center gap-1"
+                      >
+                        <CheckCircle size={14} />
+                        <span>Perbarui Informasi</span>
+                      </button>
+                    </div>
+
+                  </form>
+                </div>
+              )}
+
+            </div>
+
+          ) : (
+
+            /* ==================== STOREFRONT SCREEN ==================== */
+            <>
+              {/* 4. Slideshow Banner (Gradients to black strictly to the center) */}
+              {banners.length > 0 && (
+                <section className="relative max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 my-6 overflow-hidden">
+                  <div className="relative h-[250px] sm:h-[350px] md:h-[450px] lg:h-[500px] w-full rounded-3xl overflow-hidden shadow-xs bg-slate-900">
+                    
+                    {banners.map((banner, index) => {
+                      let slideClass = "translate-x-full opacity-0";
+                      if (index === currentSlide) {
+                        slideClass = "translate-x-0 opacity-100 z-10";
+                      } else if (
+                        index === (currentSlide - 1 + banners.length) % banners.length
+                      ) {
+                        slideClass = "-translate-x-full opacity-0 z-0";
+                      }
+
+                      return (
+                        <div
+                          key={banner.id}
+                          className={`absolute inset-0 w-full h-full transition-all duration-1000 ease-in-out transform ${slideClass}`}
+                        >
+                          {/* GRADIENT OVERLAY (Pekat di Kiri, memudar hilang ke tengah 50%) */}
+                          <div 
+                            className="absolute inset-0 z-10 animate-fade-in" 
+                            style={{ background: 'linear-gradient(to right, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.8) 25%, rgba(0,0,0,0) 50%)' }}
+                          />
+                          <img 
+                            src={banner.image} 
+                            alt={banner.title}
+                            className="absolute inset-0 w-full h-full object-cover object-center scale-105"
+                          />
+
+                          {/* Slide Content */}
+                          <div className="absolute inset-0 z-20 flex flex-col justify-center px-6 sm:px-12 md:px-16 max-w-2xl text-white">
+                            
+                            {banner.tagline && (
+                              <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-[10px] sm:text-xs font-semibold tracking-wider text-amber-300 w-fit mb-3">
+                                <Sparkles size={12} className="text-yellow-400" />
+                                {banner.tagline}
+                              </div>
+                            )}
+
+                            <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight mb-2 sm:mb-4">
+                              {banner.title}
+                            </h1>
+
+                            <p className="text-xs sm:text-sm md:text-base text-slate-300 mb-4 sm:mb-6 font-light leading-relaxed">
+                              {banner.subtitle}
+                            </p>
+
+                            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6">
+                              {banner.discount && (
+                                <span className="text-xs sm:text-sm md:text-base font-extrabold text-amber-400 bg-white/5 backdrop-blur-sm px-4 py-1.5 rounded-lg border border-amber-400/20">
+                                  {banner.discount}
+                                </span>
+                              )}
+                              <button 
+                                onClick={() => {
+                                  const pSec = document.getElementById("katalog-produk");
+                                  pSec?.scrollIntoView({ behavior: "smooth" });
+                                }}
+                                className="group flex items-center gap-2 px-5 py-2.5 sm:py-3 bg-white text-slate-900 rounded-xl font-bold text-xs sm:text-sm transition-all duration-300 shadow-md hover:scale-102"
+                              >
+                                <span>{banner.btnText || "Belanja Sekarang"}</span>
+                                <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform duration-200" />
+                              </button>
+                            </div>
+
+                          </div>
+                        </div>
+                      );
+                    })}
+
+                    {/* Banner Dots navigation */}
+                    {banners.length > 1 && (
+                      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-30 flex gap-1.5">
+                        {banners.map((_, i) => (
+                          <button
+                            key={i}
+                            onClick={() => setCurrentSlide(i)}
+                            className={`h-1.5 rounded-full transition-all duration-300 ${i === currentSlide ? 'w-6 bg-white' : 'w-1.5 bg-white/40'}`}
+                          />
+                        ))}
+                      </div>
+                    )}
+
+                  </div>
+                </section>
+              )}
+
+              {/* 5. Trust Badges */}
+              <section className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-4">
+                <div className={`grid grid-cols-2 lg:grid-cols-4 gap-4 p-6 rounded-2xl shadow-xs border transition-colors ${
+                  theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'
+                }`}>
+                  <div className="flex items-center gap-3 p-1">
+                    <div className={`p-3 rounded-xl ${theme === 'dark' ? 'bg-slate-800 text-white' : 'bg-slate-50 text-slate-950'}`}>
+                      <Truck size={20} />
+                    </div>
+                    <div>
+                      <h4 className="text-xs sm:text-sm font-bold">Layanan Antar Cepat</h4>
+                      <p className="text-[10px] sm:text-xs text-slate-500">Seluruh Wilayah Indonesia</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 p-1">
+                    <div className={`p-3 rounded-xl ${theme === 'dark' ? 'bg-slate-800 text-white' : 'bg-slate-50 text-slate-950'}`}>
+                      <ShieldCheck size={20} />
+                    </div>
+                    <div>
+                      <h4 className="text-xs sm:text-sm font-bold">Kualitas Terpilih</h4>
+                      <p className="text-[10px] sm:text-xs text-slate-500">100% Produk Original</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 p-1">
+                    <div className={`p-3 rounded-xl ${theme === 'dark' ? 'bg-slate-800 text-white' : 'bg-slate-50 text-slate-950'}`}>
+                      <RotateCcw size={20} />
+                    </div>
+                    <div>
+                      <h4 className="text-xs sm:text-sm font-bold">Garansi Penukaran</h4>
+                      <p className="text-[10px] sm:text-xs text-slate-500">Jika Ada Kerusakan Pabrik</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 p-1">
+                    <div className={`p-3 rounded-xl ${theme === 'dark' ? 'bg-slate-800 text-white' : 'bg-slate-50 text-slate-950'}`}>
+                      <TrendingUp size={20} />
+                    </div>
+                    <div>
+                      <h4 className="text-xs sm:text-sm font-bold">Tren Terkini</h4>
+                      <p className="text-[10px] sm:text-xs text-slate-500">Selalu Diperbarui Setiap Hari</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* 6. Product Catalogue */}
+              <main id="katalog-produk" className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+                
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+                  <div>
+                    <h2 className="text-xl sm:text-2xl font-black tracking-tight flex items-center gap-2">
+                      <TrendingUp />
+                      Katalog Unggulan Kami
+                    </h2>
+                    <p className="text-xs text-slate-500 mt-1">
+                      Temukan berbagai produk berkualitas premium yang dirancang khusus untuk Anda.
+                    </p>
+                  </div>
+
+                  {/* Dynamic Category Chips Filters */}
+                  <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+                    {["Semua", ...categories].map((category) => (
+                      <button
+                        key={category}
+                        onClick={() => setActiveCategory(category)}
+                        className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-300 ${
+                          activeCategory === category
+                            ? theme === 'dark' ? 'bg-white text-slate-950 shadow-xs' : 'bg-slate-900 text-white shadow-xs'
+                            : theme === 'dark' ? 'bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800' : 'bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200'
+                        }`}
+                      >
+                        {category}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Grid Lists */}
+                {categoryFilteredProducts.length > 0 ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 animate-fade-in">
+                    {categoryFilteredProducts.map((product) => (
+                      <div 
+                        key={product.id}
+                        className={`group rounded-2xl overflow-hidden border transition-all duration-300 flex flex-col relative ${
+                          theme === 'dark' ? 'bg-slate-900 border-slate-800 hover:shadow-slate-950/50' : 'bg-white border-slate-150 hover:shadow-md'
+                        }`}
+                      >
+                        <div className="absolute top-3 left-3 z-20 flex flex-col gap-1.5">
+                          {product.badge && (
+                            <span className="px-2.5 py-1 bg-slate-950 text-white text-[9px] font-bold uppercase rounded-lg tracking-wider">
+                              {product.badge}
+                            </span>
+                          )}
+                          {product.isNew && (
+                            <span className="px-2.5 py-1 bg-emerald-500 text-white text-[9px] font-bold uppercase rounded-lg tracking-wider">
+                              BARU
+                            </span>
+                          )}
+                        </div>
+
+                        <button
+                          onClick={() => toggleFavorite(product.id)}
+                          className={`absolute top-3 right-3 z-20 w-8 h-8 rounded-full flex items-center justify-center shadow-xs transition-all ${
+                            theme === 'dark' ? 'bg-slate-800 text-slate-400 hover:text-red-500' : 'bg-white/80 text-slate-400 hover:text-red-500'
+                          }`}
+                        >
+                          <Heart 
+                            size={15} 
+                            className={`${favorites.includes(product.id) ? "fill-red-500 text-red-500" : ""}`} 
+                          />
+                        </button>
+
+                        <div 
+                          className="relative aspect-square overflow-hidden bg-slate-50 cursor-pointer border-b border-slate-100 dark:border-slate-800" 
+                          onClick={() => {
+                            setSelectedProduct(product);
+                            setActiveImageIndex(0);
+                          }}
+                        >
+                          <img 
+                            src={product.images[0]} 
+                            alt={product.name}
+                            className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-500"
+                          />
+                          <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <button 
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedProduct(product);
+                                setActiveImageIndex(0);
+                              }}
+                              className={`p-3 rounded-xl shadow-xs transition-all ${theme === 'dark' ? 'bg-slate-900 text-white' : 'bg-white text-slate-950'}`}
+                              title="Lihat Detail"
+                            >
+                              <Eye size={15} />
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="p-4 flex-1 flex flex-col justify-between">
+                          <div>
+                            <span className="text-[9px] text-slate-400 font-bold uppercase tracking-widest block mb-1">
+                              {product.category}
+                            </span>
+                            
+                            <h3 
+                              onClick={() => {
+                                setSelectedProduct(product);
+                                setActiveImageIndex(0);
+                              }}
+                              className="font-bold text-xs sm:text-sm line-clamp-2 hover:text-indigo-500 transition-colors cursor-pointer mb-2"
+                            >
+                              {product.name}
+                            </h3>
+
+                            <div className="flex items-center gap-1 mb-3">
+                              <div className="flex text-yellow-400">
+                                {[...Array(5)].map((_, i) => (
+                                  <Star key={i} size={11} className="fill-current" />
+                                ))}
+                              </div>
+                              <span className="text-[10px] text-slate-400 font-bold ml-1">{product.rating}</span>
+                            </div>
+                          </div>
+
+                          <div>
+                            <div className="border-t border-slate-100 dark:border-slate-800 pt-3 mt-2 flex flex-col gap-2">
+                              <div className="flex flex-col">
+                                <span className="text-[9px] text-slate-400 font-semibold">Harga Terendah</span>
+                                <span className={`text-sm font-black ${theme === 'dark' ? 'text-indigo-400' : 'text-slate-900'}`}>
+                                  Rp {product.price.toLocaleString('id-ID')}
+                                </span>
+                              </div>
+                              
+                              <button
+                                onClick={() => handlePurchaseRedirect(product.purchaseUrl, product.name)}
+                                className={`w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold transition-all shadow-xs ${
+                                  theme === 'dark' ? 'bg-white text-slate-950 hover:bg-slate-100' : 'bg-slate-950 hover:bg-slate-900 text-white'
+                                }`}
+                              >
+                                <ShoppingBag size={13} />
+                                <span>Beli Sekarang</span>
+                                <ExternalLink size={11} />
+                              </button>
+                            </div>
+                          </div>
+
+                        </div>
+
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className={`text-center py-20 rounded-3xl border shadow-xs max-w-lg mx-auto ${
+                    theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'
+                  }`}>
+                    <div className="w-16 h-16 bg-slate-150 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-400">
+                      <SearchIcon size={24} />
+                    </div>
+                    <h3 className="text-base font-bold text-slate-500">Tidak ada produk dalam kategori ini.</h3>
+                    <button 
+                      onClick={() => {
+                        setActiveCategory("Semua");
+                      }}
+                      className="mt-6 px-5 py-2 bg-slate-900 text-white dark:bg-white dark:text-slate-950 rounded-xl text-xs font-semibold"
+                    >
+                      Lihat Semua Kategori
+                    </button>
+                  </div>
+                )}
+
+              </main>
+
+              {/* 7. Footer Newsletter */}
+              <section className="bg-slate-900 text-white py-14 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-80 h-80 bg-slate-800/40 rounded-full blur-3xl -mr-20 -mt-20"></div>
+
+                <div className="max-w-4xl mx-auto text-center relative z-10">
+                  <span className="text-[10px] uppercase tracking-widest text-slate-300 font-bold bg-white/10 px-4 py-1.5 rounded-full border border-white/10">
+                    Customer Support
+                  </span>
+                  <h2 className="text-xl sm:text-3xl font-extrabold mt-4 mb-3 tracking-tight text-white">
+                    Langganan Katalog Terbaru Ramanda Store
+                  </h2>
+                  <p className="text-xs text-slate-400 max-w-lg mx-auto mb-8 leading-relaxed">
+                    Masukkan email Anda untuk menerima pemberitahuan instan mengenai update produk eksklusif secara real-time.
+                  </p>
+
+                  <form onSubmit={(e) => { e.preventDefault(); showToast("Email Anda berhasil didaftarkan!", "success"); }} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                    <input 
+                      type="email" 
+                      placeholder="Masukkan alamat email Anda"
+                      required
+                      className="flex-1 px-5 py-2.5 rounded-xl bg-white/10 border border-white/10 text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-white focus:bg-white focus:text-slate-900 transition-all text-xs"
+                    />
+                    <button 
+                      type="submit"
+                      className="px-6 py-2.5 bg-white text-slate-950 font-bold rounded-xl text-xs hover:bg-slate-100"
+                    >
+                      Langganan
+                    </button>
+                  </form>
+                </div>
+              </section>
+            </>
+          )}
+
+          {/* 8. Footer Info */}
+          <footer className={`pt-16 pb-8 border-t text-xs mt-auto transition-colors duration-300 ${
+            theme === 'dark' ? 'bg-slate-950 border-slate-900 text-slate-400' : 'bg-slate-900 border-slate-800 text-slate-300'
+          }`}>
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+              
+              <div className="space-y-4">
+                <div className="flex items-center gap-2">
+                  <div className={`w-9 h-9 ${storeSettings.logoColor} rounded-lg flex items-center justify-center text-white font-extrabold text-lg`}>
+                    {storeSettings.logoText}
+                  </div>
+                  <span className="text-base font-extrabold tracking-tight text-white">
+                    {storeSettings.name}
+                  </span>
+                </div>
+                <p className="text-xs leading-relaxed text-slate-400">
+                  Katalog belanja terbaik terintegrasi langsung dengan link pembelian marketplace resmi rekanan kami. Belanja mudah, cepat, dan aman terjamin.
+                </p>
+              </div>
+
+
+              <div>
+                <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-4">Kategori Utama</h4>
+                <ul className="space-y-2.5 text-xs">
+                  {categories.map(cat => (
+                    <li key={cat}>
+                      <button onClick={() => { setIsAdminMode(false); setActiveCategory(cat); }} className="hover:text-white text-left">
+                        {cat}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-4">Customer Service</h4>
+                <p className="mb-2">{storeSettings.address}</p>
+                <p className="mb-2">{storeSettings.phone}</p>
+                <p>{storeSettings.email}</p>
+              </div>
+
+            </div>
+
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-slate-800 text-center text-xs flex flex-col sm:flex-row justify-between items-center gap-4 text-slate-500">
+              <span>&copy; 2026 {storeSettings.name} Online Store. Dikembangkan Oleh TOTA RAHMAN.</span>
+            </div>
+          </footer>
+
+
+          {/* ----------------- POPUP MODALS / DIALOGS ----------------- */}
+
+          {/* A. CUSTOM TOAST NOTIFICATION CONTAINER */}
+          {toast && (
+            <div className="fixed bottom-6 right-6 z-50 animate-bounce-short">
+              <div className="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-800 flex items-center gap-3">
+                <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></div>
+                <span className="text-xs font-bold leading-normal">{toast.message}</span>
+                <button onClick={() => setToast(null)} className="text-slate-400 hover:text-white">
+                  <XIcon size={14} />
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* B. SECURE LOCK SYSTEM PASSCODE MODAL */}
+          {isPasscodeModalOpen && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+              <div onClick={() => setIsPasscodeModalOpen(false)} className="absolute inset-0 bg-black/60 backdrop-blur-xs" />
+              
+              <div className={`rounded-3xl w-full max-w-sm p-6 relative z-10 shadow-2xl border text-center animate-fade-in text-xs ${
+                theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'
+              }`}>
+                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-4 border ${
+                  theme === 'dark' ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-200'
+                }`}>
+                  <Lock size={20} className={theme === 'dark' ? 'text-white' : 'text-slate-900'} />
+                </div>
+
+                <h3 className="text-base font-extrabold mb-1">Kode PIN Diperlukan</h3>
+                <p className="text-[11px] text-slate-400 mb-5">Masukkan kode PIN akses 6 digit untuk mengaktifkan panel administrator toko.</p>
+
+                <form onSubmit={verifyPasscode} className="space-y-4">
+                  <input 
+                    type="password"
+                    maxLength="6"
+                    required
+                    placeholder="Masukkan 6 Digit PIN"
+                    value={enteredPasscode}
+                    onChange={(e) => {
+                      setEnteredPasscode(e.target.value);
+                      setPasscodeError(false);
+                    }}
+                    className={`w-full px-4 py-2.5 rounded-xl border text-center font-bold tracking-widest text-sm focus:outline-none ${
+                      passcodeError 
+                        ? 'border-red-500 bg-red-50 text-red-900 focus:ring-1 focus:ring-red-500' 
+                        : theme === 'dark' ? 'border-slate-700 bg-slate-800 text-white focus:ring-1 focus:ring-slate-500' : 'border-slate-200 bg-slate-50 focus:bg-white focus:ring-1 focus:ring-slate-900'
+                    }`}
+                  />
+                  
+                  <div className="flex gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setIsPasscodeModalOpen(false)}
+                      className={`flex-1 py-2.5 border rounded-xl font-bold transition-all ${
+                        theme === 'dark' ? 'bg-slate-800 border-slate-700 text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-650'
+                      }`}
+                    >
+                      Batal
+                    </button>
+                    <button
+                      type="submit"
+                      className="flex-1 py-2.5 bg-slate-900 hover:bg-slate-850 dark:bg-white dark:hover:bg-slate-100 dark:text-slate-950 text-white rounded-xl font-bold shadow-xs"
+                    >
+                      Verifikasi
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          )}
+
+          {/* C. VARIATIONS TAG BUILDER (Mini Popup Creator) */}
+          {variationPopup && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+              <div onClick={() => setVariationPopup(null)} className="absolute inset-0 bg-black/40 backdrop-blur-xs" />
+              
+              <div className={`rounded-2xl w-full max-w-xs p-5 relative z-10 shadow-2xl border text-xs animate-fade-in ${
+                theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-150'
+              }`}>
+                <h4 className="font-bold mb-1.5 flex items-center gap-1.5">
+                  <PlusCircle size={15} />
+                  Tambah {variationPopup === 'sizes' ? 'Varian Ukuran' : 'Warna Baru'}
+                </h4>
+                <p className="text-[10px] text-slate-400 mb-4">Ketik nama varian lalu klik simpan untuk menambahkan ke daftar.</p>
+
+                <div className="space-y-4">
+                  <input 
+                    type="text"
+                    autoFocus
+                    placeholder={variationPopup === 'sizes' ? 'Contoh: XL, XXL, Standar, S' : 'Contoh: Hitam, Putih, Navy'}
+                    value={newVariationValue}
+                    onChange={(e) => setNewVariationValue(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        handleAddVariationValue();
+                      }
+                    }}
+                    className={`w-full px-3 py-2 rounded-lg border focus:outline-none focus:ring-1 ${
+                      theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 focus:bg-white'
+                    }`}
+                  />
+
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setVariationPopup(null)}
+                      className={`flex-1 py-2 border rounded-lg font-bold ${
+                        theme === 'dark' ? 'border-slate-700 text-slate-400 hover:bg-slate-800' : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+                      }`}
+                    >
+                      Tutup
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleAddVariationValue}
+                      className="flex-1 py-2 bg-slate-900 hover:bg-slate-850 dark:bg-white dark:hover:bg-slate-100 dark:text-slate-950 text-white rounded-lg font-bold"
+                    >
+                      Tambah Tag
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* D. INTERACTIVE MULTIPLE IMAGES MANAGER DIALOG POPUP */}
+          {isImageManagerOpen && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+              <div onClick={() => setIsImageManagerOpen(false)} className="absolute inset-0 bg-black/45 backdrop-blur-xs" />
+              
+              <div className={`rounded-3xl w-full max-w-md p-6 relative z-10 shadow-2xl border text-xs animate-fade-in ${
+                theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-150'
+              }`}>
+                <div className="flex justify-between items-center mb-4">
+                  <h4 className="font-extrabold text-sm flex items-center gap-1.5">
+                    <ImageIcon size={15} />
+                    Kelola Foto Produk
+                  </h4>
+                  <button onClick={() => setIsImageManagerOpen(false)} className="text-slate-400 hover:text-red-500">
+                    <XIcon size={16} />
+                  </button>
+                </div>
+
+                {/* URL Addition Input */}
+                <div className="space-y-3 mb-6">
+                  <div>
+                    <label className="text-[10px] text-slate-400 block mb-1">Tautan URL Gambar Baru *</label>
+                    <div className="flex gap-2">
+                      <input 
+                        type="url"
+                        placeholder="https://images.unsplash.com/photo-..."
+                        value={newImageUrl}
+                        onChange={(e) => setNewImageUrl(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            handleAddImage();
+                          }
+                        }}
+                        className={`flex-1 px-3 py-2 rounded-xl border text-[11px] focus:outline-none ${
+                          theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200'
+                        }`}
+                      />
+                      <button
+                        type="button"
+                        onClick={handleAddImage}
+                        className="px-4 py-2 bg-slate-900 hover:bg-slate-850 dark:bg-white dark:hover:bg-slate-100 dark:text-slate-950 text-white font-bold rounded-xl"
+                      >
+                        Tambah
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Images Previews List */}
+                <h5 className="font-bold text-slate-400 mb-2 uppercase text-[9px] tracking-wider">Galeri Foto ({productForm.images.length})</h5>
+                <div className={`p-3 rounded-2xl border max-h-48 overflow-y-auto space-y-2 ${
+                  theme === 'dark' ? 'bg-slate-850 border-slate-800' : 'bg-slate-50 border-slate-200'
+                }`}>
+                  {productForm.images.length > 0 ? (
+                    productForm.images.map((img, idx) => (
+                      <div key={idx} className={`flex items-center gap-3 p-2 rounded-xl bg-white border ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'border-slate-150'}`}>
+                        <img src={img} alt="" className="w-10 h-10 rounded-lg object-cover bg-slate-100 shrink-0" />
+                        <span className="flex-1 truncate text-[10px] font-mono text-slate-400">{img}</span>
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveImage(img)}
+                          className="p-1.5 rounded-lg bg-red-50 text-red-500 hover:bg-red-600 hover:text-white transition-all shrink-0"
+                          title="Hapus"
+                        >
+                          <Trash2 size={12} />
+                        </button>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="text-center py-6 text-slate-400 italic text-[11px]">Belum ada foto.</div>
+                  )}
+                </div>
+
+                <div className="mt-6 flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setIsImageManagerOpen(false)}
+                    className="w-full py-2.5 bg-slate-950 dark:bg-white dark:text-slate-950 text-white font-bold rounded-xl shadow-xs"
+                  >
+                    Simpan & Terapkan Galeri
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* E. PRODUCT DETAIL QUICK VIEW MODAL */}
+          {selectedProduct && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+              <div onClick={() => setSelectedProduct(null)} className="absolute inset-0 bg-black/60 backdrop-blur-xs" />
+
+              <div className={`rounded-3xl w-full max-w-4xl overflow-hidden shadow-2xl relative z-10 border flex flex-col md:flex-row max-h-[90vh] md:max-h-[85vh] overflow-y-auto ${
+                theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-100'
+              }`}>
+                
+                <button 
+                  onClick={() => setSelectedProduct(null)}
+                  className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center shadow-xs transition-all"
+                >
+                  <XIcon size={15} />
+                </button>
+
+                {/* Photo Gallery (Left) */}
+                <div className={`w-full md:w-1/2 p-6 flex flex-col justify-between gap-4 border-r shrink-0 ${
+                  theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-slate-50 border-slate-100'
+                }`}>
+                  
+                  <div className={`relative aspect-square rounded-2xl overflow-hidden shadow-xs flex-1 flex items-center justify-center ${
+                    theme === 'dark' ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'
+                  }`}>
+                    <img 
+                      src={selectedProduct.images[activeImageIndex]} 
+                      alt={`${selectedProduct.name} - Foto ${activeImageIndex + 1}`}
+                      className="w-full h-full object-cover object-center"
+                    />
+                    
+                    {selectedProduct.images.length > 1 && (
+                      <>
+                        <button
+                          onClick={() => setActiveImageIndex((prev) => (prev === 0 ? selectedProduct.images.length - 1 : prev - 1))}
+                          className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/30 hover:bg-black/60 text-white flex items-center justify-center"
+                        >
+                          <ChevronLeft size={14} />
+                        </button>
+                        <button
+                          onClick={() => setActiveImageIndex((prev) => (prev === selectedProduct.images.length - 1 ? 0 : prev + 1))}
+                          className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/30 hover:bg-black/60 text-white flex items-center justify-center"
+                        >
+                          <ChevronRight size={14} />
+                        </button>
+                      </>
+                    )}
+                  </div>
+
+                  {selectedProduct.images.length > 1 && (
+                    <div className="flex gap-2 overflow-x-auto pb-1 justify-center scrollbar-none">
+                      {selectedProduct.images.map((img, idx) => (
+                        <button
+                          key={idx}
+                          onClick={() => setActiveImageIndex(idx)}
+                          className={`w-12 h-12 rounded-lg overflow-hidden border-2 shrink-0 transition-all ${
+                            activeImageIndex === idx ? 'border-slate-900 scale-105 shadow-xs' : 'border-slate-200 opacity-60'
+                          }`}
+                        >
+                          <img src={img} alt="" className="w-full h-full object-cover" />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  
+                </div>
+
+                {/* Info Text & Variations Display Only (Right) */}
+                <div className="w-full md:w-1/2 p-6 sm:p-8 flex flex-col justify-between text-xs">
+                  
+                  <div className="space-y-4">
+                    <div>
+                      <span className="text-[10px] text-slate-400 font-extrabold uppercase tracking-widest block">
+                        {selectedProduct.category}
+                      </span>
+                      
+                      <h2 className="text-lg sm:text-xl font-bold mt-1 mb-2 leading-snug">
+                        {selectedProduct.name}
+                      </h2>
+
+                      <div className="flex items-center gap-1">
+                        <div className="flex text-yellow-400">
+                          {[...Array(5)].map((_, i) => (
+                            <Star key={i} size={12} className="fill-current" />
+                          ))}
+                        </div>
+                        <span className="text-[10px] text-slate-500 font-bold ml-1">{selectedProduct.rating}</span>
+                      </div>
+                    </div>
+
+                    <div className={`text-xl font-black ${theme === 'dark' ? 'text-indigo-400' : 'text-slate-950'}`}>
+                      Rp {selectedProduct.price.toLocaleString('id-ID')}
+                    </div>
+
+                    <div className="text-slate-500 dark:text-slate-400 leading-relaxed max-h-[120px] overflow-y-auto pr-2">
+                      {selectedProduct.description}
+                    </div>
+
+                    {/* Varian static display (No interactive actions) */}
+                    {selectedProduct.sizes && selectedProduct.sizes.length > 0 && (
+                      <div>
+                        <span className="text-[11px] font-bold block mb-1.5 text-slate-400">Varian Tersedia:</span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {selectedProduct.sizes.map((sz) => (
+                            <span key={sz} className={`px-2.5 py-1 rounded-lg text-[10px] font-bold select-none border ${
+                              theme === 'dark' ? 'bg-slate-800 border-slate-700 text-slate-300' : 'bg-slate-100 border-slate-150 text-slate-600'
+                            }`}>
+                              {sz}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Warna static display (No interactive actions) */}
+                    {selectedProduct.colors && selectedProduct.colors.length > 0 && (
+                      <div>
+                        <span className="text-[11px] font-bold block mb-1.5 text-slate-400">Pilihan Warna:</span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {selectedProduct.colors.map((col) => (
+                            <span key={col} className={`px-2.5 py-1 rounded-lg text-[10px] font-bold select-none border ${
+                              theme === 'dark' ? 'bg-slate-800 border-slate-700 text-slate-300' : 'bg-slate-100 border-slate-150 text-slate-600'
+                            }`}>
+                              {col}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="border-t border-slate-100 dark:border-slate-800 pt-5 mt-6 space-y-3">
+                    <div className={`flex items-center gap-2 p-3 rounded-xl border text-[10px] ${
+                      theme === 'dark' ? 'bg-slate-800/40 border-slate-800 text-slate-400' : 'bg-slate-50 border-slate-200 text-slate-600'
+                    }`}>
+                      <AlertCircle size={14} className="shrink-0 text-amber-500" />
+                      <span>Anda akan dialihkan ke link pembelian resmi toko rekanan kami untuk penyelesaian transaksi yang aman.</span>
+                    </div>
+
+                    <button
+                      onClick={() => {
+                        handlePurchaseRedirect(selectedProduct.purchaseUrl, selectedProduct.name);
+                        setSelectedProduct(null);
+                      }}
+                      className="w-full flex items-center justify-center gap-2 py-3 bg-slate-950 hover:bg-slate-900 dark:bg-white dark:hover:bg-slate-100 dark:text-slate-950 text-white rounded-xl font-bold text-xs transition-all shadow-md"
+                    >
+                      <ShoppingBag size={15} />
+                      <span>Beli Sekarang</span>
+                      <ExternalLink size={12} />
+                    </button>
+                  </div>
+
+                </div>
+
+              </div>
+            </div>
+          )}
+
+          {/* F. CUSTOM CONFIRMATION POPUP MODAL */}
+          {confirmModal && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+              <div onClick={() => setConfirmModal(null)} className="absolute inset-0 bg-black/50 backdrop-blur-xs" />
+              
+              <div className={`rounded-3xl w-full max-w-sm p-6 relative z-10 shadow-2xl border text-center animate-fade-in text-xs ${
+                theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-150'
+              }`}>
+                <div className="w-12 h-12 bg-red-50 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-red-100 text-red-500">
+                  <AlertCircle size={22} />
+                </div>
+
+                <h3 className="text-base font-extrabold mb-1">{confirmModal.title}</h3>
+                <p className="text-[11px] text-slate-400 mb-5 leading-relaxed">{confirmModal.message}</p>
+
+                <div className="flex gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setConfirmModal(null)}
+                    className={`flex-1 py-2.5 border rounded-xl font-bold transition-all ${
+                      theme === 'dark' ? 'bg-slate-800 border-slate-700 text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-650'
+                    }`}
+                  >
+                    Batal
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      confirmModal.onConfirm();
+                      setConfirmModal(null);
+                    }}
+                    className="flex-1 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold shadow-xs"
+                  >
+                    Ya, Hapus
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+        </div>
+      );
+    }
+
+    // React 18 Mounting to index DOM
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+
+  <!-- =========================================================================
+       ⚠️ KODE SUNTIKAN / PENANDA KONFIGURASI PIN ADMIN:
+       Ubah string di dalam variabel CONFIG_ADMIN_PASSCODE di bawah ini
+       untuk mengganti PIN akses 6 digit Anda secara global.
+       Default PIN: "123456"
+       ========================================================================= -->
+  <script>
+    window.CONFIG_ADMIN_PASSCODE = "220402";
+  </script>
+
+
+
+
+</body>
+</html>
